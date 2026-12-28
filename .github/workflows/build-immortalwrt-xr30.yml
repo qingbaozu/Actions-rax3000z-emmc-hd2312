@@ -99,11 +99,6 @@ jobs:
 
         ./scripts/feeds install -a
 
-    - name: 集成 HD2312 驱动
-      working-directory: openwrt
-      run: |
-        chmod +x ../$HD2312_SH && ../$HD2312_SH
-
     - name: 集成 XR30 适配 (来自 Kiddin9)
       working-directory: openwrt
       run: |
@@ -223,15 +218,6 @@ jobs:
         tag_name: ${{ steps.tag.outputs.release_tag }}
         body_path: release.txt
         files: ${{ env.FIRMWARE }}/*
-
-    - name: 删除旧发布的固件
-      uses: dev-drprasad/delete-older-releases@v0.2.1
-      if: steps.compile.outputs.status == 'success' && env.UPLOAD_RELEASE == 'true' && !cancelled()
-      with:
-        keep_latest: 7
-        delete_tags: true
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: 删除过时工作流程
       uses: Mattraks/delete-workflow-runs@v2
